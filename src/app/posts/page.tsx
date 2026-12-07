@@ -16,7 +16,7 @@ interface CategoryDef {
 }
 
 const CATEGORIES: Record<string, CategoryDef> = {
-  Events:        { icon: "🎉", subcategories: ["College Event", "Workshop", "Cultural", "Sports", "Religious"] },
+  Events:        { icon: "🎉", subcategories: ["General Event", "Workshop", "Cultural", "Sports", "Religious"] },
   Education:     { icon: "📚", subcategories: ["Coaching", "Home Tuition", "School", "College", "Training"] },
   Property:      { icon: "🏠", subcategories: ["Room", "PG", "Hostel", "Flat", "Mess", "Shop"] },
   Jobs:          { icon: "💼", subcategories: ["Internship", "Full Time", "Part Time", "Freelance"] },
@@ -198,7 +198,11 @@ form.append("file", fileToUpload);
         method: "POST",
         body:   form,
       });
-      if (!res.ok) throw new Error("Upload failed");
+     if (!res.ok) {
+  const details = await res.text();
+  console.error("Cloudinary upload error:", res.status, details);
+  throw new Error(`Cloudinary upload failed (${res.status}). Check console.`);
+}
       const data = await res.json();
       return data.secure_url as string;
     } catch (err) {
@@ -224,8 +228,21 @@ form.append("file", fileToUpload);
     if (!expiryDate) { setError("Please set an expiry date for this post."); return; }
     if (expiryDate < todayStr()) { setError("Expiry date cannot be in the past."); return; }
 
-    setSubmitting(true);
-    const posterUrl = posterFile ? await uploadPoster() : null;
+   
+setSubmitting(true);
+
+let posterUrl: string | null = null;
+
+if (posterFile) {
+  posterUrl = await uploadPoster();
+
+  // Don't submit a post if its selected poster failed to upload.
+  if (!posterUrl) {
+    setSubmitting(false);
+    return;
+  }
+}
+
 
     const { error: insertError } = await supabase.from("posts").insert({
       user_id:          userId,

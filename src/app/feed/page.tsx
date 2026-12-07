@@ -98,6 +98,16 @@ function isToday(dateStr: string | null) {
   return new Date(dateStr).toDateString() === new Date().toDateString();
 }
 
+/* Local (device) date as YYYY-MM-DD — avoids the UTC off-by-one that
+   toISOString() causes in India before 5:30 AM. */
+function localToday() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
 const AVATAR_COLORS = [
   "from-violet-500 to-pink-500",
   "from-cyan-500 to-blue-500",
@@ -179,21 +189,25 @@ const [weather, setWeather] = useState<Weather>({
 
   /* ── Load ───────────────────────────────────────────────────── */
   useEffect(() => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localToday();
+
+    // Post is live if it never expires (expires_at is null) or expires today / in the future.
+    // Expired posts drop out of both the lists and the stat counts.
+    const notExpired = `expires_at.gte.${today},expires_at.is.null`;
 
     Promise.all([
-      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("category", "Events"),
-      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("category", "Bhandara"),
-      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("category", "Property"),
-      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("category", "Offers"),
+      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("category", "Events").or(notExpired),
+      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("category", "Bhandara").or(notExpired),
+      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("category", "Property").or(notExpired),
+      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("category", "Offers").or(notExpired),
       supabase.from("banners").select("*").eq("active", true).order("display_order"),
-      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Events").eq("featured", true).order("created_at", { ascending: false }).limit(6),
-      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Events").eq("date", today).order("time", { ascending: true }).limit(5),
-      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Bhandara").eq("date", today).order("time", { ascending: true }).limit(4),
-      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Offers").order("views", { ascending: false }).limit(6),
-      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Advertisement").eq("featured", true).limit(2),
+      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Events").eq("featured", true).or(notExpired).order("created_at", { ascending: false }).limit(6),
+      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Events").eq("date", today).or(notExpired).order("time", { ascending: true }).limit(5),
+      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Bhandara").eq("date", today).or(notExpired).order("time", { ascending: true }).limit(4),
+      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Offers").or(notExpired).order("views", { ascending: false }).limit(6),
+      supabase.from("posts").select("*").eq("status", "approved").eq("category", "Advertisement").eq("featured", true).or(notExpired).limit(2),
       supabase.from("confessions").select("id,anonymous_name,content,likes,created_at").eq("status", "approved").order("likes", { ascending: false }).limit(6),
-      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("date", today),
+      supabase.from("posts").select("id", { count: "exact", head: true }).eq("status", "approved").eq("date", today).or(notExpired),
     ]).then(([evR, bhR, propR, offR, banR, featR, todayEvR, bhTodayR, hotOffR, adR, confR, todayCntR]) => {
       setStats({ events: evR.count || 0, bhandaras: bhR.count || 0, properties: propR.count || 0, offers: offR.count || 0 });
       setBanners((banR.data as Banner[]) || []);

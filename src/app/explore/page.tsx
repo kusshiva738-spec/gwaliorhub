@@ -40,7 +40,7 @@ interface Report { post_id: string; user_id: string; }
    ────────────────────────────────────────────────────────────── */
 
 const CATEGORY_TREE: Record<string, { icon: string; subcategories: string[] }> = {
-  Events:        { icon: "🎉", subcategories: ["College Event", "Workshop", "Cultural", "Sports", "Religious"] },
+  Events:        { icon: "🎉", subcategories: ["General Event", "Workshop", "Cultural", "Sports", "Religious"] },
   Education:     { icon: "📚", subcategories: ["Coaching", "Home Tuition", "School", "College", "Training"] },
   Property:      { icon: "🏠", subcategories: ["Room", "PG", "Hostel", "Flat", "Mess", "Shop"] },
   Jobs:          { icon: "💼", subcategories: ["Internship", "Full Time", "Part Time", "Freelance"] },
