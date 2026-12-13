@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1040542586678",
+    "project_id": "gwaliorhub-4d2bc",
+    "storage_bucket": "gwaliorhub-4d2bc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1040542586678:android:fc633b8a3ebd93760f4597",
+        "android_client_info": {
+          "package_name": "com.gwaliorhub.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvCxZN5arMBmMp15ncWGYFFPUqMMaLAVY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

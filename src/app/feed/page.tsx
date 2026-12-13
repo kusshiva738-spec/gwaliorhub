@@ -349,6 +349,72 @@ const [weather, setWeather] = useState<Weather>({
       </div>
 
       {/* ── PAGE BODY ────────────────────────────────────────────── */}
+      {/* ── QUICK ACCESS: SERVICES & GWALIOR VOICES ── */}
+<div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pt-5">
+  <div className="grid grid-cols-2 gap-3">
+
+    {/* Services */}
+    <Link
+      href="/services"
+      className="group relative overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-600/20 via-teal-600/10 to-transparent p-4 transition-all duration-300 hover:border-emerald-400/50 hover:scale-[1.02]"
+    >
+      <div className="absolute -right-5 -top-5 h-20 w-20 rounded-full bg-emerald-500/10 blur-2xl transition group-hover:bg-emerald-500/20" />
+
+      <div className="relative flex items-center gap-3">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-500/15 text-2xl">
+          🛠️
+        </div>
+
+        <div className="min-w-0">
+          <h3 className="font-bold text-white">Services</h3>
+          <p className="mt-1 text-[11px] leading-4 text-emerald-200/70">
+            Find local services
+          </p>
+        </div>
+      </div>
+
+      <div className="relative mt-4 flex items-center justify-between">
+        <span className="text-xs font-semibold text-emerald-300">
+          Explore Services
+        </span>
+        <span className="text-emerald-300 transition-transform group-hover:translate-x-1">
+          →
+        </span>
+      </div>
+    </Link>
+
+    {/* Gwalior Voices */}
+    <Link
+      href="/voice"
+      className="group relative overflow-hidden rounded-2xl border border-pink-500/25 bg-gradient-to-br from-pink-600/20 via-purple-600/10 to-transparent p-4 transition-all duration-300 hover:border-pink-400/50 hover:scale-[1.02]"
+    >
+      <div className="absolute -right-5 -top-5 h-20 w-20 rounded-full bg-pink-500/10 blur-2xl transition group-hover:bg-pink-500/20" />
+
+      <div className="relative flex items-center gap-3">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-pink-400/20 bg-pink-500/15 text-2xl">
+          ✍️
+        </div>
+
+        <div className="min-w-0">
+          <h3 className="font-bold text-white">Gwalior Voices</h3>
+          <p className="mt-1 text-[11px] leading-4 text-pink-200/70">
+            Stories, poems & thoughts
+          </p>
+        </div>
+      </div>
+
+      <div className="relative mt-4 flex items-center justify-between">
+        <span className="text-xs font-semibold text-pink-300">
+          Explore Voices
+        </span>
+        <span className="text-pink-300 transition-transform group-hover:translate-x-1">
+          →
+        </span>
+      </div>
+    </Link>
+
+  </div>
+</div>
       <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-10 py-8">
 
         {/* ── CATEGORY NAV ──────────────────────────────────────── */}
