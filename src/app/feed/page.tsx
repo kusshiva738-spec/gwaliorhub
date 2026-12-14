@@ -373,7 +373,7 @@ const [weather, setWeather] = useState<Weather>({
         </div>
       </div>
 
-      <div className="relative mt-4 flex items-center justify-between">
+      <div className="relative mt-10 flex items-center justify-between">
         <span className="text-xs font-semibold text-emerald-300">
           Explore Services
         </span>
